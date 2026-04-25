@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketSim Pro — Stock Market Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!--
+        SCREEN: Start
+        The landing page where users configure and start the simulation.
+    -->
+    <section id="screen-start" class="screen visible">
+        <div class="start-backdrop">
+            <div class="dot-pattern"></div>
+        </div>
+
+        <div class="start-container">
+            <div class="start-card">
+                <!-- Branding -->
+                <header class="start-header">
+                    <div class="logo">
+                        <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="10" fill="#16a34a"/>
+                            <path d="M8 28L14 18L20 22L26 12L32 16"
+                                  stroke="#fff" stroke-width="2.5"
+                                  stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="32" cy="16" r="2" fill="#fff"/>
+                        </svg>
+                        <div>
+                            <h1>MarketSim <span>Pro</span></h1>
+                            <p class="subtitle">Stock Market Simulator</p>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Description -->
+                <p class="start-description">
+                    Trade <strong>8 stocks</strong> across sectors over
+                    <strong>10 simulated years</strong>. Navigate market crashes,
+                    earn dividends, set limit orders, and try to beat the
+                    <strong>S&P 500</strong>.
+                </p>
+
+                <!-- Key stats -->
+                <div class="start-stats">
+                    <div class="stat-box">
+                        <strong>$10,000</strong>
+                        <small>Starting Cash</small>
+                    </div>
+                    <div class="stat-box">
+                        <strong>10 Years</strong>
+                        <small>Duration</small>
+                    </div>
+                    <div class="stat-box">
+                        <strong>8 Stocks</strong>
+                        <small>To Trade</small>
+                    </div>
+                    <div class="stat-box">
+                        <strong>S&P 500</strong>
+                        <small>Benchmark</small>
+                    </div>
+                </div>
+
+                <!-- Feature highlights -->
+                <div class="feature-grid">
+                    <span class="feature">📊 Live Charts</span>
+                    <span class="feature">💰 Dividends</span>
+                    <span class="feature">📋 Limit Orders</span>
+                    <span class="feature">📰 Market News</span>
+                    <span class="feature">🏆 Achievements</span>
+                    <span class="feature">📈 Reports</span>
+                </div>
+
+                <!-- Difficulty selector -->
+                <div class="difficulty-row">
+                    <label>Difficulty</label>
+                    <div class="difficulty-options" id="difficulty-options">
+                        <button class="diff-btn" data-diff="easy">
+                            <i class="diff-dot green"></i>Easy
+                        </button>
+                        <button class="diff-btn selected" data-diff="normal">
+                            <i class="diff-dot yellow"></i>Normal
+                        </button>
+                        <button class="diff-btn" data-diff="hard">
+                            <i class="diff-dot red"></i>Hard
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Start button -->
+                <button id="btn-start-game" class="btn-primary">
+                    Start Trading →
+                </button>
+
+                <!-- Keyboard hints -->
+                <p class="hotkey-hint">
+                    <kbd>Space</kbd> Pause
+                    <kbd>1–4</kbd> Speed
+                    <kbd>Esc</kbd> Close
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!--
+        SCREEN: Game
+        The main trading interface with header, three-column layout.
+    -->
+    <section id="screen-game" class="screen">
+
+        <!-- Top header bar -->
+        <header id="game-header">
+            <!-- Left: branding + date -->
+            <div class="header-left">
+                <div class="header-brand">
+                    <svg viewBox="0 0 24 24" fill="none" class="header-logo-svg">
+                        <rect width="24" height="24" rx="5" fill="#16a34a"/>
+                        <path d="M5 18L9 12L13 15L17 8L21 11"
+                              stroke="#fff" stroke-width="1.8"
+                              stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="header-title">
+                        MarketSim<span class="dim">Pro</span>
+                    </span>
+                </div>
+
+                <div class="header-divider"></div>
+
+                <div class="header-date">
+                    <span id="display-date" class="mono accent">Jan 2025</span>
+                    <div class="progress-track">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="display-year" class="mono muted">Yr 1/10</span>
+                </div>
+            </div>
+
+            <!-- Center: playback controls + sentiment -->
+            <div class="header-center">
+                <button id="btn-play-pause" class="play-pause-btn" title="Pause / Play">
+                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"
+                         width="14" height="14">
+                        <rect x="5" y="3" width="5" height="18" rx="1.5"/>
+                        <rect x="14" y="3" width="5" height="18" rx="1.5"/>
+                    </svg>
+                    <svg class="icon-play hidden" viewBox="0 0 24 24" fill="currentColor"
+                         width="14" height="14">
+                        <polygon points="5,3 21,12 5,21"/>
+                    </svg>
+                </button>
+
+                <div class="speed-options" id="speed-options">
+                    <button class="speed-btn active" data-speed="1">1×</button>
+                    <button class="speed-btn" data-speed="3">3×</button>
+                    <button class="speed-btn" data-speed="8">8×</button>
+                    <button class="speed-btn" data-speed="20">20×</button>
+                </div>
+
+                <div class="header-divider"></div>
+
+                <div class="sentiment-display" title="Market Sentiment">
+                    <div class="sentiment-track">
+                        <div id="sentiment-fill" class="sentiment-fill"></div>
+                    </div>
+                    <span id="sentiment-label" class="muted">Neutral</span>
+                </div>
+            </div>
+
+            <!-- Right: portfolio KPIs -->
+            <div class="header-right">
+                <div class="kpi">
+                    <small>Cash</small>
+                    <span id="kpi-cash" class="mono">$10,000</span>
+                </div>
+                <div class="kpi">
+                    <small>Holdings</small>
+                    <span id="kpi-holdings" class="mono">$0</span>
+                </div>
+                <div class="kpi kpi-highlight">
+                    <small>Total</small>
+                    <span id="kpi-total" class="mono">$10,000</span>
+                </div>
+                <div class="kpi">
+                    <small>Return</small>
+                    <span id="kpi-return" class="mono">+0.00%</span>
+                </div>
+                <div class="kpi">
+                    <small>Dividends</small>
+                    <span id="kpi-dividends" class="mono accent">$0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Three-column layout -->
+        <div class="game-columns">
+
+            <!--
+                LEFT COLUMN: Portfolio overview
+                - Value display
+                - Stats table
+                - Performance chart
+                - Allocation pie
+                - Open positions
+                - Pending limit orders
+            -->
+            <aside class="column column-left">
+                <!-- Portfolio value -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Portfolio Value</h3>
+                    </div>
+                    <div class="portfolio-hero">
+                        <div id="portfolio-value" class="hero-value mono">
+                            $10,000.00
+                        </div>
+                        <div id="portfolio-return" class="hero-return mono">
+                            +0.00%
+                        </div>
+                    </div>
+                    <div class="stats-table">
+                        <div class="stat-row">
+                            <span>S&P 500</span>
+                            <span id="stat-sp500" class="mono">+0.00%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Alpha</span>
+                            <span id="stat-alpha" class="mono">+0.00%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Max Drawdown</span>
+                            <span id="stat-drawdown" class="mono">0.00%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Win Rate</span>
+                            <span id="stat-winrate" class="mono">—</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Total Trades</span>
+                            <span id="stat-trades" class="mono">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Dividends Earned</span>
+                            <span id="stat-dividends" class="mono accent">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance chart -->
+                <div class="panel panel-grow">
+                    <div class="panel-header">
+                        <h3>Performance</h3>
+                        <div class="chart-legend">
+                            <span><i class="legend-line green"></i>You</span>
+                            <span><i class="legend-line gold"></i>S&P</span>
+                        </div>
+                    </div>
+                    <div class="chart-container" id="chart-container-main">
+                        <canvas id="canvas-main"></canvas>
+                    </div>
+                </div>
+
+                <!-- Allocation pie -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Allocation</h3>
+                    </div>
+                    <div class="allocation-row">
+                        <canvas id="canvas-allocation"
+                                width="120" height="120"></canvas>
+                        <div id="allocation-legend" class="allocation-legend"></div>
+                    </div>
+                </div>
+
+                <!-- Open positions -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Positions</h3>
+                        <span id="positions-count" class="badge">0</span>
+                    </div>
+                    <div id="positions-list" class="scrollable-list">
+                        <p class="empty-message">No open positions</p>
+                    </div>
+                </div>
+
+                <!-- Pending limit orders -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Limit Orders</h3>
+                        <span id="orders-count" class="badge">0</span>
+                    </div>
+                    <div id="orders-list" class="scrollable-list">
+                        <p class="empty-message">No pending orders</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!--
+                CENTER COLUMN: Stock cards grid
+                8 cards in a 4×2 layout, each with chart, price, buy/sell
+            -->
+            <main class="column column-center">
+                <div id="stock-grid" class="stock-grid"></div>
+            </main>
+
+            <!--
+                RIGHT COLUMN: Tabbed sidebar
+                - News feed
+                - Trade history
+                - Achievements
+            -->
+            <aside class="column column-right">
+                <!-- Tab buttons -->
+                <div class="tab-bar" id="right-tab-bar">
+                    <button class="tab-btn active" data-tab="news">
+                        📰 News
+                    </button>
+                    <button class="tab-btn" data-tab="history">
+                        📋 History
+                    </button>
+                    <button class="tab-btn" data-tab="awards">
+                        🏆 Awards
+                    </button>
+                </div>
+
+                <!-- Tab content -->
+                <div class="tab-content">
+                    <div id="tab-news" class="tab-pane active">
+                        <div id="news-list" class="scrollable-feed">
+                            <p class="empty-message">Market opens shortly…</p>
+                        </div>
+                    </div>
+                    <div id="tab-history" class="tab-pane">
+                        <div id="history-list" class="scrollable-feed">
+                            <p class="empty-message">No trades yet</p>
+                        </div>
+                    </div>
+                    <div id="tab-awards" class="tab-pane">
+                        <div id="awards-list" class="scrollable-feed"></div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!--
+            TRADE MODAL
+            Appears when user clicks Buy/Sell on a stock card.
+            Supports market and limit orders.
+        -->
+        <div id="trade-overlay" class="modal-overlay hidden"></div>
+        <div id="trade-modal" class="trade-modal hidden">
+            <!-- Modal header -->
+            <div class="modal-top">
+                <div class="modal-stock-id">
+                    <div id="modal-color-dot" class="modal-dot"></div>
+                    <span id="modal-ticker" class="mono modal-ticker"></span>
+                    <span id="modal-name" class="modal-name"></span>
+                </div>
+                <button id="btn-close-modal" class="modal-close-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2.5" stroke-linecap="round">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Price display -->
+            <div class="modal-price-row">
+                <span id="modal-price" class="mono modal-price"></span>
+                <span id="modal-change" class="mono modal-change"></span>
+            </div>
+
+            <!-- Mini chart -->
+            <div class="modal-chart-wrap">
+                <canvas id="canvas-trade"></canvas>
+            </div>
+
+            <!-- Stock stats -->
+            <div id="modal-stats" class="modal-stats-grid"></div>
+
+            <!-- Trade form -->
+            <div class="trade-form">
+                <!-- Buy/Sell toggle -->
+                <div id="direction-toggle" class="direction-toggle">
+                    <button class="dir-btn buy active" data-dir="buy">
+                        Buy
+                    </button>
+                    <button class="dir-btn sell" data-dir="sell">
+                        Sell
+                    </button>
+                </div>
+
+                <!-- Order type -->
+                <div class="form-group">
+                    <label>Order Type</label>
+                    <div id="order-type-toggle" class="order-type-toggle">
+                        <button class="ot-btn active" data-type="market">
+                            Market
+                        </button>
+                        <button class="ot-btn" data-type="limit">
+                            Limit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Limit price (hidden by default) -->
+                <div id="limit-price-group" class="form-group hidden">
+                    <label>Limit Price</label>
+                    <div class="input-row">
+                        <span class="input-prefix mono">$</span>
+                        <input id="input-limit-price"
+                               type="number" step="0.01" min="0" value="0">
+                    </div>
+                </div>
+
+                <!-- Share quantity -->
+                <div class="form-group">
+                    <label>Shares</label>
+                    <div class="input-row">
+                        <button id="btn-qty-down" class="qty-btn">−</button>
+                        <input id="input-quantity"
+                               type="number" value="1" min="0">
+                        <button id="btn-qty-up" class="qty-btn">+</button>
+                    </div>
+                </div>
+
+                <!-- Percentage shortcuts -->
+                <div class="pct-buttons">
+                    <button class="pct-btn" data-pct="10">10%</button>
+                    <button class="pct-btn" data-pct="25">25%</button>
+                    <button class="pct-btn" data-pct="50">50%</button>
+                    <button class="pct-btn" data-pct="100">MAX</button>
+                </div>
+
+                <!-- Order summary -->
+                <div id="order-summary" class="order-summary"></div>
+
+                <!-- Execute button -->
+                <button id="btn-execute" class="btn-execute buy">
+                    Buy
+                </button>
+
+                <!-- Error message -->
+                <p id="trade-error" class="trade-error hidden"></p>
+            </div>
+        </div>
+
+        <!-- Toast notification container -->
+        <div id="toast-container" class="toast-container"></div>
+    </section>
+
+
+    <!--
+        SCREEN: End
+        Final results after the 10-year simulation completes.
+    -->
+    <section id="screen-end" class="screen">
+        <div class="end-backdrop">
+            <div class="dot-pattern"></div>
+        </div>
+
+        <div class="end-container">
+            <h1 id="end-title"></h1>
+            <p id="end-subtitle" class="end-subtitle"></p>
+
+            <!-- Final performance chart -->
+            <div class="end-chart-wrap">
+                <canvas id="canvas-final"></canvas>
+                <div class="chart-legend center-legend">
+                    <span><i class="legend-line green"></i>Portfolio</span>
+                    <span><i class="legend-line gold"></i>S&P 500</span>
+                </div>
+            </div>
+
+            <!-- Results grid -->
+            <div id="end-kpis" class="end-kpi-grid"></div>
+
+            <!-- Investor profile -->
+            <div id="end-profile" class="end-profile"></div>
+
+            <!-- Play again -->
+            <button id="btn-play-again" class="btn-primary">
+                Play Again →
+            </button>
+        </div>
+    </section>
+
+    <script src="game.js"></script>
+</body>
+</html>
